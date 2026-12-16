@@ -25,3 +25,11 @@ export function discountPercent(price: number, listPrice?: number | null): numbe
 export function installmentText(maxInstallments?: number | null): string | null {
   return maxInstallments && maxInstallments > 1 ? `${maxInstallments} aya varan taksit` : null;
 }
+
+/** Longest Turkish phone number we accept: 0 + 10 digits (05xx xxx xx xx). */
+export const PHONE_MAX_DIGITS = 11;
+
+/** Keeps only ASCII digits (typed, pasted or autofilled) so a phone field never holds letters. */
+export function digitsOnly(value: string, max = PHONE_MAX_DIGITS): string {
+  return value.replace(/[^0-9]/g, "").slice(0, max);
+}

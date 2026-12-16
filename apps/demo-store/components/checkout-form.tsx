@@ -6,17 +6,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { brandConfig } from "@/lib/brand";
+import { digitsOnly } from "@/lib/utils";
 import { useCart } from "./cart-provider";
 import { Button } from "./ui/button";
 import { Field, Input, Select } from "./ui/input";
 
 export const LAST_ORDER_KEY = "ma-demo-last-order";
-const CITIES = ["İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Konya", "Kocaeli", "Gaziantep"];
+const CITIES =["İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Konya", "Kocaeli", "Gaziantep"];
 
 export function CheckoutForm() {
   const { items, total, clear } = useCart();
   const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
+  const [phone, setPhone] = useState("");
   const shipping = total >= brandConfig.freeShippingThreshold || total === 0 ? 0 : 89.9;
   const grandTotal = Math.round((total + shipping) * 100) / 100;
 
@@ -55,7 +57,20 @@ export function CheckoutForm() {
               <Input id="name" name="name" required autoComplete="name" />
             </Field>
             <Field label="Telefon" htmlFor="phone">
-              <Input id="phone" name="phone" type="tel" required autoComplete="tel" placeholder="05xx xxx xx xx" />
+              <Input
+                id="phone"
+                name="phone"
+                type="tel"
+                required
+                autoComplete="tel"
+                inputMode="numeric"
+                pattern="0?5[0-9]{9}"
+                title="Cep telefonunu yalnızca rakamlarla yazın, ör. 05321234567"
+                placeholder="05xxxxxxxxx"
+                value={phone}
+                onChange={(e) => setPhone(digitsOnly(e.target.value))}
+                data-testid="checkout-phone"
+              />
             </Field>
             <Field label="E-posta" htmlFor="email">
               <Input id="email" name="email" type="email" required autoComplete="email" />

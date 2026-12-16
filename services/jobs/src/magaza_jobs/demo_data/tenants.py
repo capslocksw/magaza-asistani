@@ -224,7 +224,7 @@ def tenant_config(tenant_id: str, data_dir: str = "data/demo") -> TenantConfig:
             ],
         ),
         theme=TenantTheme(
-            primary_color="#0F766E",
+            primary_color="#1D4ED8",
             accent_color="#B45309",
             text_on_primary="#FFFFFF",
             logo_url="/logo.svg",

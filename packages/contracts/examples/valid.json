@@ -196,7 +196,7 @@
       "assistant_name": "Ambalaj Danışmanı",
       "greeting": "Ne göndereceksiniz? Ağırlık ve ölçüyü söyleyin, doğru koliyi bulalım.",
       "suggested_questions": ["2 kg seramik kupa göndereceğim, hangi koli?"],
-      "theme": { "primary_color": "#0F766E", "accent_color": "#B45309", "text_on_primary": "#FFFFFF", "launcher_label": "Danışmana sor" },
+      "theme": { "primary_color": "#1D4ED8", "accent_color": "#B45309", "text_on_primary": "#FFFFFF", "launcher_label": "Danışmana sor" },
       "actions": { "add_to_cart": true, "quote_request": true },
       "group": "assistant"
     }

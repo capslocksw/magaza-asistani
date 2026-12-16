@@ -37,7 +37,9 @@ for (const store of STORES) {
       await page.getByTestId("checkout-link").click();
       await expect(page).toHaveURL(/\/odeme\/$/);
       await page.getByLabel("Ad soyad").fill("Deniz Test");
-      await page.getByLabel("Telefon").fill("05550000000");
+      const phone = page.getByLabel("Telefon");
+      await phone.pressSequentially("05ab55-000 00 00x0");
+      await expect(phone).toHaveValue("05550000000");
       await page.getByLabel("E-posta").fill("deniz@example.com");
       await page.getByLabel("Adres").fill("Demo Mah. Test Sok. No:1 Kadıköy");
       await shot(page, testInfo, "m3", `${store.id}-06-checkout`);
@@ -47,6 +49,21 @@ for (const store of STORES) {
       await expect(page.getByTestId("order-id")).toHaveText(/^ORD-[0-9A-Z]+$/);
       await expect(page.getByTestId("cart-count")).toHaveText("0");
       await shot(page, testInfo, "m3", `${store.id}-07-confirmation`);
+    });
+
+    test("search box suggests products while typing", async ({ page }, testInfo) => {
+      await page.goto(`${store.url}/`);
+      const input = page.locator("[data-testid=search-input]:visible");
+      await input.pressSequentially(store.search.slice(0, 4));
+      const suggestions = page.locator("[data-testid=search-suggestions]:visible");
+      await expect(suggestions.getByTestId("search-suggestion").first()).toBeVisible();
+      await expect(input).toHaveAttribute("aria-expanded", "true");
+      await shot(page, testInfo, "m3", `${store.id}-08-search-suggest`, false);
+
+      const first = suggestions.getByTestId("search-suggestion").first();
+      const sku = await first.getAttribute("data-sku");
+      await first.click();
+      await expect(page).toHaveURL(new RegExp(`/urun/${sku}/$`));
     });
 
     test("product page links its data sheet PDF and the merchant feed is served", async ({ page, request }) => {
