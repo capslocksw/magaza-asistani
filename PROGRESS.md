@@ -218,7 +218,30 @@ $ make e2e     → EXIT=0
   "LLM_MODE=fake EMBEDDING_MODE=fake bash scripts/with-emulator.sh ..." · widget.js 8.5 KB gzip · Playwright "26 passed (1.2m)"
 ```
 
+## Vitrin UX iyileştirmeleri (manuel test geri bildirimi) ✅
+- Ödeme formu: Telefon alanı yalnızca rakam tutar (yazma, yapıştırma, otomatik doldurma); `inputMode="numeric"`,
+  `pattern="0?5[0-9]{9}"`, en fazla 11 hane (`lib/utils.ts → digitsOnly`). Tarayıcı `maxLength`'i kullanılmaz:
+  ham girdiyi sayıp hızlı yazımda rakamları yutuyordu.
+- Kutu&Co Ambalaj teması: yeşil/teal palet yerine kurumsal lacivert-kobalt (`#1D4ED8`, chrome `#172554`) + kraft
+  kahve vurgu (`#92400E`); widget teması (`tenants.py primary_color`), logo ve ürün/kategori SVG'leri aynı paletle
+  yeniden üretildi (`make data` + seed). Beyaz yazıyla kontrast 6,7:1.
+- Başlık araması: yazarken açılan öneri listesi (≥ 2 karakter) — eşleşen kategoriler (ürün sayısıyla), ilk 6 ürün
+  (görsel, vurgulu başlık, fiyat, stok durumu) ve "tüm sonuçları gör (N)". ARIA combobox/listbox, ↑/↓/Enter/Esc,
+  dışarı tıklayınca kapanır; arama indeksi sayfa başına bir kez yüklenir (`lib/search.ts → suggestProducts`).
+- Kanıt:
+```
+$ make check   → exit 0
+  ruff "All checks passed!" · mypy "Success: no issues found in 57 source files" · eslint/tsc temiz
+  pytest "123 passed" · vitest: contracts 26, demo-store 7 (2 yeni), admin-web 2, widget 16 passed
+$ make e2e     → exit 0 · Playwright "30 passed (1.6m)" (yeni: iki markada arama önerisi; ödeme testinde
+  harf/boşluk karışık telefon girişi "05550000000"e süzülür)
+  Ekran görüntüleri: artifacts/screenshots/m3/{yapi-market,ambalaj}-08-search-suggest-{desktop,mobile}.png
+```
+
 ## Kalan işler
+- Analitik fixture'ı üretildiği güne sabitlenir; birkaç hafta sonra panelin "Son 30 gün" aralığı boş kalır ve
+  `e2e/admin.spec.ts` düşer. Çözüm: `make fixture` (bu adımda yapıldı); kalıcı çözüm için fixture'ı okurken tarihleri
+  bugüne kaydırmak.
 - Gerçek Gemini ile ilk tek-soru denemesi ve küçük eval — **kullanıcı çalıştırır** ([docs/GEMINI_KURULUM.md](docs/GEMINI_KURULUM.md), OPEN_QUESTIONS #1).
 - Prod için paylaşılan harcama defteri ve tenant maliyet kotası (OPEN_QUESTIONS #8).
 - Vertex embedding ile yeniden indeksleme ve "katalogda yok" benzerlik eşiğinin ayarı (OPEN_QUESTIONS #4).

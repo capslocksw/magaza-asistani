@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { applyFilters, sortProducts } from "../lib/listing";
-import { searchProducts } from "../lib/search";
+import { searchProducts, suggestProducts } from "../lib/search";
 import type { ProductSummary } from "../lib/types";
-import { discountPercent, installmentText, normalizeTr } from "../lib/utils";
+import { digitsOnly, discountPercent, installmentText, normalizeTr } from "../lib/utils";
 
 const p = (over: Partial<ProductSummary>): ProductSummary => ({
   sku: "YM-YAP-0001",
@@ -45,6 +45,17 @@ describe("search", () => {
   });
 });
 
+describe("search suggestions", () => {
+  it("suggests products and their categories from a partial query", () => {
+    const s = suggestProducts(catalog, "sili");
+    expect(s.total).toBe(3);
+    expect(s.products.map((x) => x.sku)).toContain("YM-YAP-0043");
+    expect(s.categories[0]).toEqual({ slug: "yapistirici-silikon", name: "Yapıştırıcı ve Silikon", count: 2 });
+    expect(suggestProducts(catalog, "sili", 1).products).toHaveLength(1);
+    expect(suggestProducts(catalog, "x").total).toBe(0);
+  });
+});
+
 describe("listing", () => {
   it("sorts by price and sales rank", () => {
     expect(sortProducts(catalog, "price-asc").map((x) => x.price)).toEqual([119.9, 199.9, 639.9]);
@@ -66,5 +77,13 @@ describe("price helpers", () => {
     expect(discountPercent(100, null)).toBeNull();
     expect(installmentText(9)).toBe("9 aya varan taksit");
     expect(installmentText(1)).toBeNull();
+  });
+});
+
+describe("phone input", () => {
+  it("keeps digits only and caps the length", () => {
+    expect(digitsOnly("05ab32-123 45 67")).toBe("05321234567");
+    expect(digitsOnly("0532123456789")).toBe("05321234567");
+    expect(digitsOnly("abc")).toBe("");
   });
 });

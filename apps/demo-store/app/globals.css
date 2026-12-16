@@ -29,14 +29,15 @@
   --chrome: #1f2937;
 }
 
+/* Kutu&Co: corporate navy/cobalt for trust and actions, kraft brown as the cardboard accent. */
 :root[data-brand="ambalaj"] {
-  --brand: #0f766e;
-  --brand-strong: #0f766e;
-  --brand-soft: #e6fcf5;
-  --brand-ink: #134e4a;
+  --brand: #2563eb;
+  --brand-strong: #1d4ed8;
+  --brand-soft: #eff6ff;
+  --brand-ink: #1e3a8a;
   --accent: #92400e;
   --accent-soft: #fef3c7;
-  --chrome: #134e4a;
+  --chrome: #172554;
 }
 
 html {

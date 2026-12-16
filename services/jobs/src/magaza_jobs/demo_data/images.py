@@ -60,7 +60,7 @@ _YM_PALETTE = [
     ("#E7F5FF", "#1864AB"),
     ("#EBFBEE", "#2B8A3E"),
 ]
-_KC_PALETTE = [("#F8F1E7", "#8B5A2B"), ("#E6FCF5", "#0F766E"), ("#FFF4E6", "#B45309"), ("#F1F3F5", "#374151")]
+_KC_PALETTE = [("#F8F1E7", "#8B5A2B"), ("#EFF6FF", "#1D4ED8"), ("#FFF4E6", "#B45309"), ("#F1F3F5", "#374151")]
 
 
 def _palette(tenant_prefix: str, key: str) -> tuple[str, str]:
